@@ -28,9 +28,8 @@ class GestureCNN(nn.Module):
         x = self.fc2(x)
         return x
 
-# Load the trained model
-model = GestureCNN()
-model.load_state_dict(torch.load('gesture_model.pth'))
+# Load the quantized trained model
+model = torch.load('gesture_model_quantized.pkl', weights_only=False)
 model.eval()
 
 # Gesture classes
